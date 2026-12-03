@@ -1,0 +1,1205 @@
+[
+  {
+    "id": "zoande-5d-chess",
+    "slug": "5d-chess",
+    "title": "5D Chess",
+    "owner": "Pablo · contributions from Dima",
+    "repoUrl": "https://github.com/Zoande/5d-chess",
+    "category": "games",
+    "tech": [
+      "TypeScript",
+      "Three.js",
+      "Node.js",
+      "SQLite",
+      "WebSocket"
+    ],
+    "stage": "Live multiplayer",
+    "summary": "A multiverse chess game for two to four players, alongside Meridian: a shared 3D city with homes, an economy, and places to explore.",
+    "tagline": "One move. More than one future.",
+    "features": [
+      [
+        "A board that branches",
+        "Move through time, revisit historical positions, and fork a new timeline. The Present connects those boards into a single strategic problem."
+      ],
+      [
+        "Plan together, reveal together",
+        "Two, three, or four factions enter private orders before a simultaneous resolution. Classic and Live modes give movement different timing and collision rules."
+      ],
+      [
+        "Learn by playing",
+        "AI opponents and tutorial puzzles provide a route into the rules before an online match. Replays let players revisit the resolution instead of guessing what happened."
+      ],
+      [
+        "Beyond the board",
+        "Meridian puts players into a shared first-person city. Casino tables, stocks, banking, restaurants, and residences connect to their account."
+      ],
+      [
+        "A collection with a purpose",
+        "Cases, cosmetics, a player market, and profile showcases give earned coins uses outside the match. The account follows the player between chess and city."
+      ],
+      [
+        "A persistent world",
+        "Homes, carried belongings, and the multiplayer city need authoritative state as much as the chess match does. Persistence is part of the game design."
+      ]
+    ],
+    "architecture": [
+      [
+        "Browser",
+        "Chess rules presentation, multiverse canvas, first-person city, and account UI."
+      ],
+      [
+        "Node server",
+        "Validates multiplayer actions, resolves games, and coordinates the shared world."
+      ],
+      [
+        "SQLite",
+        "Transactional account, match, collection, and economy storage with a legacy import path."
+      ]
+    ],
+    "decision": [
+      "Two very different play spaces, one account",
+      "The chess scene needs a readable history of boards; the city needs continuous movement and nearby interaction. They share the account and server without forcing both experiences into one interface."
+    ],
+    "status": "Live at chess.316123.nl. The repository documents Classic and Live rules, transactional storage, and the Meridian city systems. It remains an evolving game; the unusual multiplayer rules reward learning and experimentation.",
+    "playUrl": "https://chess.316123.nl/",
+    "metrics": [
+      [
+        "2–4",
+        "human factions"
+      ],
+      [
+        "2",
+        "movement modes"
+      ],
+      [
+        "3D",
+        "shared city"
+      ],
+      [
+        "SQLite",
+        "durable state"
+      ]
+    ],
+    "details": [
+      "Move through time, revisit historical positions, and fork a new timeline. The Present connects those boards into a single strategic problem.",
+      "Two, three, or four factions enter private orders before a simultaneous resolution. Classic and Live modes give movement different timing and collision rules.",
+      "AI opponents and tutorial puzzles provide a route into the rules before an online match. Replays let players revisit the resolution instead of guessing what happened.",
+      "Meridian puts players into a shared first-person city. Casino tables, stocks, banking, restaurants, and residences connect to their account.",
+      "Cases, cosmetics, a player market, and profile showcases give earned coins uses outside the match. The account follows the player between chess and city.",
+      "Homes, carried belongings, and the multiplayer city need authoritative state as much as the chess match does. Persistence is part of the game design."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-ironfronts",
+    "slug": "ironfronts",
+    "title": "IronFronts",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/ironfronts",
+    "category": "games",
+    "tech": [
+      "TypeScript",
+      "WebGPU",
+      "WGSL",
+      "Node.js",
+      "SQLite",
+      "WebSocket"
+    ],
+    "stage": "Multiplayer strategy prototype",
+    "summary": "A persistent grand-strategy world with province movement, directional combat, fog of war, and a native WebGPU renderer.",
+    "tagline": "A campaign that keeps moving.",
+    "features": [
+      [
+        "A world with structure",
+        "A deterministic compiler turns source geography into a 3,303-province world. Terrain, cities, and infrastructure are more than a decorative backdrop."
+      ],
+      [
+        "Command an army",
+        "Move, pursue, split, and extract formations. Production and construction make the territory behind the front part of every military decision."
+      ],
+      [
+        "Direction matters",
+        "Close combat uses frontage, armor-specific damage, retreat, and artillery. Position and composition shape how an encounter develops."
+      ],
+      [
+        "Only your intelligence",
+        "Fog-filtered projections give each country its own view. Contact markers and reconnaissance matter because the browser does not receive an unrestricted world state."
+      ],
+      [
+        "A persistent campaign",
+        "Accounts claim country seats and reconnect to a continuing server simulation. Auth and gameplay have separate responsibilities."
+      ],
+      [
+        "Native graphics",
+        "WebGPU draws terrain, water, cities, weather, political overlays, labels, and armies. The current renderer requires a compatible desktop browser."
+      ]
+    ],
+    "architecture": [
+      [
+        "World compiler",
+        "Builds deterministic geography and navigation artifacts from source material."
+      ],
+      [
+        "Auth + game services",
+        "SQLite sessions issue short-lived gameplay tickets; the game service owns simulation and fog projections."
+      ],
+      [
+        "Browser replica",
+        "Revision acknowledgements, baselines, and deltas keep the local presentation aligned with the authoritative world."
+      ]
+    ],
+    "decision": [
+      "Visibility is a server rule",
+      "Hiding an enemy model in the renderer would still expose its position to the browser. IronFronts filters each country’s projection before replication, keeping reconnaissance meaningful."
+    ],
+    "status": "An active grand-strategy prototype. The current source uses WebGPU and does not provide a WebGL fallback. The public site is ironfronts.com.",
+    "playUrl": "https://ironfronts.com",
+    "metrics": [
+      [
+        "3,303",
+        "provinces"
+      ],
+      [
+        "10 Hz",
+        "simulation"
+      ],
+      [
+        "WebGPU",
+        "native renderer"
+      ],
+      [
+        "v3",
+        "replication protocol"
+      ]
+    ],
+    "details": [
+      "A deterministic compiler turns source geography into a 3,303-province world. Terrain, cities, and infrastructure are more than a decorative backdrop.",
+      "Move, pursue, split, and extract formations. Production and construction make the territory behind the front part of every military decision.",
+      "Close combat uses frontage, armor-specific damage, retreat, and artillery. Position and composition shape how an encounter develops.",
+      "Fog-filtered projections give each country its own view. Contact markers and reconnaissance matter because the browser does not receive an unrestricted world state.",
+      "Accounts claim country seats and reconnect to a continuing server simulation. Auth and gameplay have separate responsibilities.",
+      "WebGPU draws terrain, water, cities, weather, political overlays, labels, and armies. The current renderer requires a compatible desktop browser."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-overrun",
+    "slug": "overrun",
+    "title": "Overrun",
+    "owner": "Dima & Pablo",
+    "repoUrl": "https://github.com/Zoande/Overrun",
+    "category": "games",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "cannon-es",
+      "WebSocket"
+    ],
+    "stage": "Playable arena shooter",
+    "summary": "A browser FPS with bot opponents, multiple arena modes, physical movement, and multiplayer hosting.",
+    "tagline": "Fast rounds. Learnable gunplay.",
+    "features": [
+      [
+        "Pick your fight",
+        "Deathmatch, team deathmatch, survival, and an elite-bot duel change the rhythm from free-for-all chaos to one-life rounds."
+      ],
+      [
+        "Four distinct arenas",
+        "Port, Warehouse, Foundry, and Dungeon give sightlines, routes, and close-range encounters their own character."
+      ],
+      [
+        "Gunplay with feedback",
+        "Recoil patterns and a firing cone respond to moving, jumping, and spraying. The crosshair exposes that change so accuracy feels learnable."
+      ],
+      [
+        "A full match HUD",
+        "Health, armor, ammo, a minimap, scoreboard, kill feed, and hit feedback make the state of a fight readable."
+      ],
+      [
+        "Animated opponents",
+        "Rigged characters share animation clips. A conversion pipeline prepares character assets for a practical browser download."
+      ],
+      [
+        "Solo and online",
+        "Bots make a match available without waiting for a lobby. The hosted version also has a multiplayer server."
+      ]
+    ],
+    "architecture": [
+      [
+        "Presentation",
+        "Three.js scene, rigged characters, arena assets, first-person weapon view, and DOM HUD."
+      ],
+      [
+        "Movement + combat",
+        "cannon-es physics and JavaScript gameplay systems handle the arena loop."
+      ],
+      [
+        "Hosting",
+        "Static browser assets and a dedicated multiplayer service support the deployed game."
+      ]
+    ],
+    "decision": [
+      "Feel comes from small, consistent rules",
+      "Moving and jumping widen the cone independently; deliberate taps are more precise. The feedback teaches that relationship instead of making every missed shot feel random."
+    ],
+    "status": "Playable in the browser. Dima’s original Overrun project and Pablo’s hosted fork form the shared project; both repositories are linked below.",
+    "playUrl": "https://overrun.316123.nl",
+    "metrics": [
+      [
+        "4",
+        "game modes"
+      ],
+      [
+        "4",
+        "arenas"
+      ],
+      [
+        "3D",
+        "browser FPS"
+      ],
+      [
+        "Bots",
+        "solo matches"
+      ]
+    ],
+    "details": [
+      "Deathmatch, team deathmatch, survival, and an elite-bot duel change the rhythm from free-for-all chaos to one-life rounds.",
+      "Port, Warehouse, Foundry, and Dungeon give sightlines, routes, and close-range encounters their own character.",
+      "Recoil patterns and a firing cone respond to moving, jumping, and spraying. The crosshair exposes that change so accuracy feels learnable.",
+      "Health, armor, ammo, a minimap, scoreboard, kill feed, and hit feedback make the state of a fight readable.",
+      "Rigged characters share animation clips. A conversion pipeline prepares character assets for a practical browser download.",
+      "Bots make a match available without waiting for a lobby. The hosted version also has a multiplayer server."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-island-z",
+    "slug": "island-z",
+    "title": "Island Z",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/island-z",
+    "category": "games",
+    "tech": [
+      "TypeScript",
+      "WebGPU",
+      "WGSL",
+      "Node.js"
+    ],
+    "stage": "Cooperative world prototype",
+    "summary": "A cooperative island explorer with a direct WebGPU renderer, server-authoritative movement, and persistent building and destruction.",
+    "tagline": "An island you can change together.",
+    "features": [
+      [
+        "Explore at eye level",
+        "Walk, sprint, jump, wade, and swim through the same continuous terrain. Steep slopes and physical obstacles give the island weight."
+      ],
+      [
+        "Shared physical rules",
+        "The server validates movement while the browser presents it. Other players occupy space and slide on contact rather than stacking into a tower."
+      ],
+      [
+        "Persistent changes",
+        "Building and destruction belong to a continuing world, so exploration leaves more than a temporary visual trace."
+      ],
+      [
+        "An ocean with limits",
+        "Underwater oxygen and increasingly dangerous offshore water provide understandable boundaries to exploration."
+      ],
+      [
+        "Direct rendering",
+        "The renderer uses WebGPU and WGSL rather than a general-purpose 3D engine. Terrain and rock collision retain their canonical detail."
+      ],
+      [
+        "Simple arrival",
+        "A nickname and remembered anonymous browser identity bring players into the cooperative world without a conventional signup flow."
+      ]
+    ],
+    "architecture": [
+      [
+        "Browser",
+        "First-person controls and a direct WebGPU/WGSL world renderer."
+      ],
+      [
+        "Authority",
+        "Player simulation validates movement and interactions against canonical collision geometry."
+      ],
+      [
+        "Persistence",
+        "World changes survive sessions; the deployment separates the static client from the Pi service."
+      ]
+    ],
+    "decision": [
+      "Collision must agree with the landscape",
+      "Visual terrain tiles can change detail with distance. Movement uses canonical terrain triangles and matching rock surfaces so a lower-detail render does not change where a player can stand."
+    ],
+    "status": "A desktop cooperative prototype requiring WebGPU. The source includes deployment guidance for a Cloudflare client and Raspberry Pi server. No unverified public play URL is advertised.",
+    "playUrl": null,
+    "metrics": [
+      [
+        "WebGPU",
+        "graphics"
+      ],
+      [
+        "120 Hz",
+        "movement physics"
+      ],
+      [
+        "Co-op",
+        "shared world"
+      ],
+      [
+        "Persistent",
+        "building changes"
+      ]
+    ],
+    "details": [
+      "Walk, sprint, jump, wade, and swim through the same continuous terrain. Steep slopes and physical obstacles give the island weight.",
+      "The server validates movement while the browser presents it. Other players occupy space and slide on contact rather than stacking into a tower.",
+      "Building and destruction belong to a continuing world, so exploration leaves more than a temporary visual trace.",
+      "Underwater oxygen and increasingly dangerous offshore water provide understandable boundaries to exploration.",
+      "The renderer uses WebGPU and WGSL rather than a general-purpose 3D engine. Terrain and rock collision retain their canonical detail.",
+      "A nickname and remembered anonymous browser identity bring players into the cooperative world without a conventional signup flow."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-dots",
+    "slug": "dots",
+    "title": "Dots",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/dots",
+    "category": "games",
+    "tech": [
+      "TypeScript",
+      "WebGPU",
+      "Canvas 2D",
+      "Node.js",
+      "SQLite"
+    ],
+    "stage": "Live persistent campaign",
+    "summary": "Choose a country and command living troop formations across a historical map of Europe, North Africa, and the Atlantic.",
+    "tagline": "Every dot is a troop.",
+    "features": [
+      [
+        "Choose your country",
+        "Twenty-two countries start from their capitals. Protected starting seats leave room for new commanders to join a continuing world."
+      ],
+      [
+        "A formation has a shape",
+        "Individual troops travel and fight physically. A force can lose a flank, hold a crossing, or approach a city from multiple directions."
+      ],
+      [
+        "Orders that remain clear",
+        "Drag to dispatch a percentage of an army. Route previews show travel estimates; queued waypoints turn a single destination into a plan."
+      ],
+      [
+        "Geography shapes the campaign",
+        "634 provinces span Europe, North Africa, and the Atlantic. Terrain-weighted paths and mountain defense make location consequential."
+      ],
+      [
+        "A world that continues",
+        "Cities and provinces generate reinforcements while commanders are offline. Garrisons, production limits, and neutral defenders create pressure to expand."
+      ],
+      [
+        "Two ways to draw the world",
+        "Interchangeable WebGPU and Canvas 2D renderers present the same authoritative replica, keeping rules independent from graphics."
+      ]
+    ],
+    "architecture": [
+      [
+        "Client",
+        "Country selection, camera, order controls, and interchangeable world renderers."
+      ],
+      [
+        "Game + auth",
+        "Accounts and one-use tickets lead into validated commands, authoritative scheduling, and WebSocket replication."
+      ],
+      [
+        "Shared core",
+        "Navigation, physical formation contacts, command queues, and versioned world artifacts remain outside the renderer."
+      ]
+    ],
+    "decision": [
+      "Small pieces, physical consequences",
+      "A sphere is a troop rather than an abstract army counter. That makes the shape of an encounter visible, while the server keeps its outcome consistent for everyone."
+    ],
+    "status": "Live at dots.316123.nl. Accounts and world checkpoints persist on the Raspberry Pi behind Cloudflare. The source documents accelerated local campaign settings; timing is configurable by the host.",
+    "playUrl": "https://dots.316123.nl",
+    "metrics": [
+      [
+        "22",
+        "countries"
+      ],
+      [
+        "634",
+        "provinces"
+      ],
+      [
+        "2",
+        "renderers"
+      ],
+      [
+        "Persistent",
+        "campaign"
+      ]
+    ],
+    "details": [
+      "Twenty-two countries start from their capitals. Protected starting seats leave room for new commanders to join a continuing world.",
+      "Individual troops travel and fight physically. A force can lose a flank, hold a crossing, or approach a city from multiple directions.",
+      "Drag to dispatch a percentage of an army. Route previews show travel estimates; queued waypoints turn a single destination into a plan.",
+      "634 provinces span Europe, North Africa, and the Atlantic. Terrain-weighted paths and mountain defense make location consequential.",
+      "Cities and provinces generate reinforcements while commanders are offline. Garrisons, production limits, and neutral defenders create pressure to expand.",
+      "Interchangeable WebGPU and Canvas 2D renderers present the same authoritative replica, keeping rules independent from graphics."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-prison-builder",
+    "slug": "prison-builder",
+    "title": "Prison Builder",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/prision-builder",
+    "category": "games",
+    "tech": [
+      "TypeScript",
+      "WebGPU",
+      "WGSL",
+      "Vite"
+    ],
+    "stage": "Playable management sandbox",
+    "summary": "Paint construction plans, receive supplies by truck, and run a prison whose workers and residents follow physical daily routines.",
+    "tagline": "Build an institution, not just a floor plan.",
+    "features": [
+      [
+        "Plan, then construct",
+        "Paint grouped orders onto a tile grid. Deliveries and workers turn a drawn intention into a built room over time."
+      ],
+      [
+        "Residents with routines",
+        "Prisoners are distinct, socially connected residents whose needs interact with the daily regime."
+      ],
+      [
+        "A physical supply chain",
+        "Trucks, materials, meals, staff, and work link the layout to the operation of the prison."
+      ],
+      [
+        "Management meets consequences",
+        "Security, health, intake, escapes, and service coverage make a building’s usefulness more important than its footprint."
+      ],
+      [
+        "Inspect the simulation",
+        "Residents, rooms, and fixtures can be inspected. Care, needs, and institutional dashboards expose the systems behind the sandbox."
+      ],
+      [
+        "Hand-built rendering",
+        "A plain TypeScript world is presented through small WGSL passes, without a game engine."
+      ]
+    ],
+    "architecture": [
+      [
+        "Tile simulation",
+        "Construction, supplies, residents, staff, and regimes operate in a shared world model."
+      ],
+      [
+        "Graphics",
+        "WebGPU passes draw the prison and its simulation without a general-purpose engine."
+      ],
+      [
+        "Tooling",
+        "Seeded playthroughs and simulation snapshots support repeatable development checks."
+      ]
+    ],
+    "decision": [
+      "Construction should cost time as well as money",
+      "A painted wall is an order, not an instant finished object. The delivery and worker loop makes planning routes and sequencing construction part of the game."
+    ],
+    "status": "A playable WebGPU sandbox. The repository includes simulation and browser checks; a WebGPU-capable browser is required.",
+    "playUrl": "https://prision-builder.vercel.app",
+    "metrics": [
+      [
+        "WebGPU",
+        "renderer"
+      ],
+      [
+        "Tile-based",
+        "construction"
+      ],
+      [
+        "Physical",
+        "supply chain"
+      ],
+      [
+        "Seeded",
+        "simulation checks"
+      ]
+    ],
+    "details": [
+      "Paint grouped orders onto a tile grid. Deliveries and workers turn a drawn intention into a built room over time.",
+      "Prisoners are distinct, socially connected residents whose needs interact with the daily regime.",
+      "Trucks, materials, meals, staff, and work link the layout to the operation of the prison.",
+      "Security, health, intake, escapes, and service coverage make a building’s usefulness more important than its footprint.",
+      "Residents, rooms, and fixtures can be inspected. Care, needs, and institutional dashboards expose the systems behind the sandbox.",
+      "A plain TypeScript world is presented through small WGSL passes, without a game engine."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-railnet-ai",
+    "slug": "railnet-ai",
+    "title": "RailNet AI",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/RailNet-AI",
+    "category": "systems",
+    "tech": [
+      "Python",
+      "CatBoost",
+      "Conformal prediction",
+      "Data pipelines"
+    ],
+    "stage": "Research prototype",
+    "summary": "Railway delay forecasting with chronological benchmarks, prediction intervals, and bounded real-feed experiments.",
+    "tagline": "A forecast should show its uncertainty.",
+    "features": [
+      [
+        "More than the timetable",
+        "Forecast next-station and multi-stop delays using observed departures and historical service behavior."
+      ],
+      [
+        "Honest evaluation",
+        "Separate development months and held-out periods prevent a model from being selected on the same data used to advertise it."
+      ],
+      [
+        "Calibrated intervals",
+        "Predictions include uncertainty. Coverage for already-late trains is checked rather than inferred from a single average error."
+      ],
+      [
+        "Frozen model replay",
+        "Checksummed models and a fixed feature contract let recorded observations be replayed without retraining."
+      ],
+      [
+        "A bounded live-data path",
+        "InfoPlus adapters preserve receipt time, departure evidence, and raw-message fingerprints. Prospective cohorts await later outcome scoring."
+      ],
+      [
+        "Reliability exploration",
+        "Historical commute screening, timetable alternatives, and offline dashboards explore reliability without claiming a production passenger service."
+      ]
+    ],
+    "architecture": [
+      [
+        "Observe",
+        "Ingest historical archives or bounded authorized feed captures with causal timestamps."
+      ],
+      [
+        "Forecast",
+        "Frozen CatBoost models and calibrated intervals produce per-horizon estimates."
+      ],
+      [
+        "Evaluate",
+        "Chronological holdouts, sealed prospective cohorts, and offline reports preserve the evidence behind results."
+      ]
+    ],
+    "decision": [
+      "Historical accuracy is not live accuracy",
+      "The documented March–April holdout reports 6.13–16.27% lower MAE than persistence across 206,997 forecasts. Live captures establish the inference path; their arrival outcomes are still pending. Those are different kinds of evidence."
+    ],
+    "status": "A research prototype, not a continuously operating passenger prediction service. Historical results apply to the documented holdouts; prospective live accuracy remains unmeasured.",
+    "playUrl": null,
+    "metrics": [
+      [
+        "1–5",
+        "stop horizons"
+      ],
+      [
+        "CatBoost",
+        "frozen models"
+      ],
+      [
+        "Intervals",
+        "uncertainty"
+      ],
+      [
+        "Research",
+        "current status"
+      ]
+    ],
+    "details": [
+      "Forecast next-station and multi-stop delays using observed departures and historical service behavior.",
+      "Separate development months and held-out periods prevent a model from being selected on the same data used to advertise it.",
+      "Predictions include uncertainty. Coverage for already-late trains is checked rather than inferred from a single average error.",
+      "Checksummed models and a fixed feature contract let recorded observations be replayed without retraining.",
+      "InfoPlus adapters preserve receipt time, departure evidence, and raw-message fingerprints. Prospective cohorts await later outcome scoring.",
+      "Historical commute screening, timetable alternatives, and offline dashboards explore reliability without claiming a production passenger service."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-ai-for-ib",
+    "slug": "ai-for-ib",
+    "title": "AI for IB",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/Ai-for-ib",
+    "category": "systems",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Python",
+      "Retrieval"
+    ],
+    "stage": "Tutor prototype",
+    "summary": "A private study tutor for IB Physics, Chemistry, and Mathematics AA with source-grounded practice and learner progress.",
+    "tagline": "Help that knows when to give a hint.",
+    "features": [
+      [
+        "Four ways to study",
+        "Learn, Practice, Mark my work, and Revise support a study session from explanation to feedback."
+      ],
+      [
+        "Control the depth",
+        "Simple, Standard, and Full explanations pair with hints-first practice to keep the student involved."
+      ],
+      [
+        "Grounded in sources",
+        "Authenticated retrieval searches configured licensed sources and returns citation metadata. Private source text stays behind the API."
+      ],
+      [
+        "Progress with memory",
+        "Mastery, spaced review dates, hint use, and recurring mistakes inform future practice."
+      ],
+      [
+        "Past papers with boundaries",
+        "Question and markscheme pairing is conservative. Visual-dependent questions retain a link to the original page instead of pretending that text alone is sufficient."
+      ],
+      [
+        "Evaluate before promotion",
+        "A self-hosted model path, QLoRA tooling, benchmarks, and human review gates support model development without treating a new checkpoint as automatically better."
+      ]
+    ],
+    "architecture": [
+      [
+        "Study workspace",
+        "Next.js subject workspaces, explanation controls, practice, and private progress."
+      ],
+      [
+        "Authenticated API",
+        "Validates sessions before retrieval, assembles cited context, and calls a self-hosted model."
+      ],
+      [
+        "Private data",
+        "Supabase stores learner state and configured source indexes; private materials and weights stay outside the public repository."
+      ]
+    ],
+    "decision": [
+      "Trust starts before the answer",
+      "Access is checked before a private source search. Missing markschemes and unverified visual questions retain their limitations, so retrieval cannot quietly turn incomplete evidence into authoritative marking."
+    ],
+    "status": "An implemented tutor foundation requiring its own model service, Supabase project, and authorized study sources. The public source is available; no public hosted tutor is claimed.",
+    "playUrl": null,
+    "metrics": [
+      [
+        "3",
+        "IB subjects"
+      ],
+      [
+        "4",
+        "study modes"
+      ],
+      [
+        "93",
+        "taxonomy nodes"
+      ],
+      [
+        "Private",
+        "source access"
+      ]
+    ],
+    "details": [
+      "Learn, Practice, Mark my work, and Revise support a study session from explanation to feedback.",
+      "Simple, Standard, and Full explanations pair with hints-first practice to keep the student involved.",
+      "Authenticated retrieval searches configured licensed sources and returns citation metadata. Private source text stays behind the API.",
+      "Mastery, spaced review dates, hint use, and recurring mistakes inform future practice.",
+      "Question and markscheme pairing is conservative. Visual-dependent questions retain a link to the original page instead of pretending that text alone is sufficient.",
+      "A self-hosted model path, QLoRA tooling, benchmarks, and human review gates support model development without treating a new checkpoint as automatically better."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-fpl-auto",
+    "slug": "fpl-auto",
+    "title": "FPL Auto",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/fpl-auto",
+    "category": "systems",
+    "tech": [
+      "Python",
+      "Machine learning",
+      "MILP",
+      "GitHub Actions"
+    ],
+    "stage": "Self-hosted assistant",
+    "summary": "A Fantasy Premier League assistant that forecasts six gameweeks, plans a legal squad, and can execute a frozen plan with validation.",
+    "tagline": "From forecast to a checked team sheet.",
+    "features": [
+      [
+        "Look beyond next week",
+        "Six-gameweek expected-points forecasts combine official signals, fixture difficulty, availability, and local models."
+      ],
+      [
+        "Plan a legal squad",
+        "Mixed-integer optimization respects budget, positions, formations, club limits, transfers, and captaincy."
+      ],
+      [
+        "Freeze before the deadline",
+        "A staged weekly lifecycle separates monitoring, planning, and execution. Changed availability invalidates an old plan."
+      ],
+      [
+        "Verify the outcome",
+        "Transfers are applied as an atomic batch and read back. Chip and hit validation can reject an unsafe plan."
+      ],
+      [
+        "Keep the evidence",
+        "Markdown and CSV reports, optional email digests, and post-gameweek error analysis make the recommendation inspectable."
+      ],
+      [
+        "Self-hosted predictions",
+        "Models and reports run locally without a paid prediction API. Live operation requires the owner’s FPL credentials."
+      ]
+    ],
+    "architecture": [
+      [
+        "Collect",
+        "Official FPL signals, injuries, price changes, and historical inputs."
+      ],
+      [
+        "Plan",
+        "Local forecasts feed a constrained MILP squad and transfer optimizer."
+      ],
+      [
+        "Execute + verify",
+        "A scheduled state machine freezes a plan and checks the resulting team after any write."
+      ]
+    ],
+    "decision": [
+      "Automation needs a refusal path",
+      "The planner does not automatically equate a large transfer list with a valid Wildcard. Invalid chips, changed news, and a mismatched live squad stop execution or force a fresh plan."
+    ],
+    "status": "A self-hosted assistant for the 2026/27 season. Dry-run inspection is the recommended starting point; live mode can make real FPL transfers.",
+    "playUrl": null,
+    "metrics": [
+      [
+        "6",
+        "gameweek horizon"
+      ],
+      [
+        "MILP",
+        "legal planning"
+      ],
+      [
+        "Local",
+        "prediction stack"
+      ],
+      [
+        "Read-back",
+        "execution checks"
+      ]
+    ],
+    "details": [
+      "Six-gameweek expected-points forecasts combine official signals, fixture difficulty, availability, and local models.",
+      "Mixed-integer optimization respects budget, positions, formations, club limits, transfers, and captaincy.",
+      "A staged weekly lifecycle separates monitoring, planning, and execution. Changed availability invalidates an old plan.",
+      "Transfers are applied as an atomic batch and read back. Chip and hit validation can reject an unsafe plan.",
+      "Markdown and CSV reports, optional email digests, and post-gameweek error analysis make the recommendation inspectable.",
+      "Models and reports run locally without a paid prediction API. Live operation requires the owner’s FPL credentials."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-threadline",
+    "slug": "threadline",
+    "title": "Threadline",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/Threadline",
+    "category": "systems",
+    "tech": [
+      "JavaScript",
+      "Vite",
+      "Browser storage"
+    ],
+    "stage": "Browser tool",
+    "summary": "A focused timeline maker for events, eras, milestones, and ideas on any numeric axis.",
+    "tagline": "Give an idea its place in time.",
+    "features": [
+      [
+        "Define the axis",
+        "Choose start, end, interval, unit, and label. Dates, ages, distances, or a sequence of steps all work."
+      ],
+      [
+        "Write at three depths",
+        "Titles stay visible, overviews appear on hover, and full contents open on demand."
+      ],
+      [
+        "Navigate the detail",
+        "Pointer-centered zoom, adaptive tick labels, search, and fullscreen support both overview and close reading."
+      ],
+      [
+        "Keep it portable",
+        "Autosave works locally; readable .tml files move a timeline between devices."
+      ]
+    ],
+    "architecture": [
+      [
+        "Editor",
+        "A browser workspace handles timeline events and numeric-axis settings."
+      ],
+      [
+        "Presentation",
+        "Adaptive ticks and collapsing labels preserve readability across zoom levels."
+      ],
+      [
+        "Storage",
+        "Local browser saves and portable .tml import/export preserve the work."
+      ]
+    ],
+    "decision": [
+      "A timeline need not be a calendar",
+      "Using a custom numeric axis makes the same tool useful for historical events, a personal project, or a conceptual sequence."
+    ],
+    "status": "A browser-local tool with portable project files. Source is available; no public hosted editor is claimed.",
+    "playUrl": null,
+    "metrics": [],
+    "details": [
+      "Choose start, end, interval, unit, and label. Dates, ages, distances, or a sequence of steps all work.",
+      "Titles stay visible, overviews appear on hover, and full contents open on demand.",
+      "Pointer-centered zoom, adaptive tick labels, search, and fullscreen support both overview and close reading.",
+      "Autosave works locally; readable .tml files move a timeline between devices."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "zoande-exploding-kittens-ai",
+    "slug": "exploding-kittens-ai",
+    "title": "Exploding Kittens AI",
+    "owner": "Pablo",
+    "repoUrl": "https://github.com/Zoande/Exploding_Kittens_AI-",
+    "category": "systems",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "PPO",
+      "SQLite"
+    ],
+    "stage": "Self-play research",
+    "summary": "A deterministic eight-player card-game environment and evolutionary recurrent-PPO self-play system.",
+    "tagline": "Learn under imperfect information.",
+    "features": [
+      [
+        "A complete rules environment",
+        "The 118-card inventory covers attack debt, NOPE chains, defusing, future manipulation, and combos."
+      ],
+      [
+        "Hidden information stays hidden",
+        "Seat-safe observations exclude opponent hands, deck contents, and private choices."
+      ],
+      [
+        "Train and evolve",
+        "Parallel recurrent-PPO rollouts combine policy memory, mutation, replacement, independent lineages, and anchor opponents."
+      ],
+      [
+        "Reproduce the game",
+        "Seeds, hashes, compressed replays, checkpoints, and metrics support inspection of training behavior."
+      ]
+    ],
+    "architecture": [
+      [
+        "Rules",
+        "Framework-neutral Python environment with deterministic transitions."
+      ],
+      [
+        "Learning",
+        "Legal-action masks and recurrent policy memory feed self-play PPO."
+      ],
+      [
+        "Evidence",
+        "SQLite metrics, JSONL logs, replay verification, and a read-only dashboard."
+      ]
+    ],
+    "decision": [
+      "A policy should learn from its own seat",
+      "Observations have explicit information boundaries. An agent should not win because training exposed a deck or hand a real player could never see."
+    ],
+    "status": "A reproducible training environment and research system. It is an independent experiment, not an official Exploding Kittens product.",
+    "playUrl": null,
+    "metrics": [],
+    "details": [
+      "The 118-card inventory covers attack debt, NOPE chains, defusing, future manipulation, and combos.",
+      "Seat-safe observations exclude opponent hands, deck contents, and private choices.",
+      "Parallel recurrent-PPO rollouts combine policy memory, mutation, replacement, independent lineages, and anchor opponents.",
+      "Seeds, hashes, compressed replays, checkpoints, and metrics support inspection of training behavior."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-managebac-mcp",
+    "slug": "managebac-mcp",
+    "title": "ManageBac MCP",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/managebac-mcp-server",
+    "category": "systems",
+    "tech": [
+      "TypeScript",
+      "MCP",
+      "Playwright",
+      "Node.js"
+    ],
+    "stage": "Local integration",
+    "summary": "A local MCP bridge that brings ManageBac deadlines, grades, resources, and assignment workflows into AI tools.",
+    "tagline": "School context, where you work.",
+    "features": [
+      [
+        "Bring the context together",
+        "Read classes, deadlines, grade entries, announcements, and class resources through named MCP tools."
+      ],
+      [
+        "Use your existing session",
+        "A real browser login establishes a locally stored session. The server does not ask an agent to keep your password."
+      ],
+      [
+        "Inspect before submitting",
+        "Assignment submission supports attachments or text and begins with a dry run."
+      ],
+      [
+        "Connect locally or by URL",
+        "Local MCP clients use a process; remote clients can use an authenticated HTTP tunnel while the service is running."
+      ]
+    ],
+    "architecture": [
+      [
+        "Browser session",
+        "Playwright authenticates against the user’s school instance."
+      ],
+      [
+        "MCP service",
+        "Typed tools expose selected workflows and session diagnostics."
+      ],
+      [
+        "AI client",
+        "A compatible client calls the local process or authenticated HTTP endpoint."
+      ]
+    ],
+    "decision": [
+      "The school interface varies",
+      "Announcements and resource extraction are best-effort across school layouts. Diagnostics and explicit paths help resolve missing context rather than inventing grades or GPA."
+    ],
+    "status": "A local integration requiring a ManageBac account. School page changes can affect extraction. ManageBac is a third-party service; this project is an independent bridge.",
+    "playUrl": null,
+    "metrics": [],
+    "details": [
+      "Read classes, deadlines, grade entries, announcements, and class resources through named MCP tools.",
+      "A real browser login establishes a locally stored session. The server does not ask an agent to keep your password.",
+      "Assignment submission supports attachments or text and begins with a dry run.",
+      "Local MCP clients use a process; remote clients can use an authenticated HTTP tunnel while the service is running."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-ioai",
+    "slug": "ioai",
+    "title": "IOAI Learning Platform",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/IOAI",
+    "category": "systems",
+    "tech": [
+      "Electron",
+      "JavaScript",
+      "Pyodide",
+      "Markdown"
+    ],
+    "stage": "Desktop learning app",
+    "summary": "A desktop learning path from Python basics through machine learning, vision, language models, and IOAI preparation.",
+    "tagline": "Start with Python. Build toward AI.",
+    "features": [
+      [
+        "Seven connected tracks",
+        "Python, mathematics, classical ML, neural networks, computer vision, NLP, and competition preparation form a progression."
+      ],
+      [
+        "Lessons with checks",
+        "Markdown lessons pair with quiz data for a structured learning experience."
+      ],
+      [
+        "Python in the app",
+        "Pyodide provides a browser-based Python engine within the Electron interface."
+      ],
+      [
+        "Extend the curriculum",
+        "Course metadata and separate lesson files keep new material independent from the application shell."
+      ]
+    ],
+    "architecture": [
+      [
+        "Desktop shell",
+        "Electron packages the renderer as a portable learning application."
+      ],
+      [
+        "Curriculum",
+        "Markdown lessons, quizzes, and course metadata define the learning path."
+      ],
+      [
+        "Runtime",
+        "Pyodide and KaTeX support Python execution and mathematical notation."
+      ]
+    ],
+    "decision": [
+      "One path, multiple kinds of practice",
+      "The curriculum connects programming and mathematics to later AI topics instead of starting with model APIs and leaving the foundations implicit."
+    ],
+    "status": "A desktop learning app with Windows portable packaging. Internet is required for the Python runtime and math fonts; it is not advertised as fully offline.",
+    "playUrl": null,
+    "metrics": [],
+    "details": [
+      "Python, mathematics, classical ML, neural networks, computer vision, NLP, and competition preparation form a progression.",
+      "Markdown lessons pair with quiz data for a structured learning experience.",
+      "Pyodide provides a browser-based Python engine within the Electron interface.",
+      "Course metadata and separate lesson files keep new material independent from the application shell."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-multiple-worlds",
+    "slug": "multiple-worlds",
+    "title": "Multiple Worlds",
+    "owner": "Dima",
+    "repoUrl": "https://github.com/DH4410/multiple-worlds",
+    "category": "games",
+    "tech": [
+      "JavaScript",
+      "Vite",
+      "Transformers.js"
+    ],
+    "stage": "Playable word puzzle",
+    "summary": "A daily word puzzle that scores guesses across meaning, visual association, function, and culture.",
+    "tagline": "One word. Four ways to get closer.",
+    "features": [
+      [
+        "Four kinds of similarity",
+        "Guesses receive separate meaning, visual, function, and culture scores rather than one opaque hot-or-cold number."
+      ],
+      [
+        "Daily or practice",
+        "Play the shared daily puzzle or start another word in practice mode."
+      ],
+      [
+        "Hints with a cost",
+        "Length, first-letter, and AI hints help a stalled player while affecting the puzzle score."
+      ],
+      [
+        "Keep your progress",
+        "Saved guesses and a shareable result support a daily ritual in the browser."
+      ]
+    ],
+    "architecture": [
+      [
+        "Game",
+        "Daily selection, guesses, scoring feedback, and hint state."
+      ],
+      [
+        "Model",
+        "Transformers.js loads the in-browser similarity engine."
+      ],
+      [
+        "Session",
+        "Local state preserves progress and result sharing."
+      ]
+    ],
+    "decision": [
+      "Similarity has more than one direction",
+      "A guess can be close in meaning but far in use or association. Showing separate dimensions turns the model’s response into a puzzle mechanic."
+    ],
+    "status": "A browser word puzzle with model loading at startup. The hosted demo is linked below.",
+    "playUrl": "https://multiple-worlds.vercel.app/",
+    "metrics": [],
+    "details": [
+      "Guesses receive separate meaning, visual, function, and culture scores rather than one opaque hot-or-cold number.",
+      "Play the shared daily puzzle or start another word in practice mode.",
+      "Length, first-letter, and AI hints help a stalled player while affecting the puzzle score.",
+      "Saved guesses and a shareable result support a daily ritual in the browser."
+    ],
+    "deliverableSteps": []
+  },
+  {
+    "id": "dh-what-if-reels",
+    "slug": "what-if-reels",
+    "title": "What-if Reels Kit",
+    "owner": "Dima",
+    "repoUrl": null,
+    "accessUrl": "/contact",
+    "accessLabel": "Ask about this project",
+    "category": "systems",
+    "tech": [
+      "Python",
+      "Blender",
+      "Skia",
+      "Audio synthesis"
+    ],
+    "stage": "Private development build",
+    "summary": "A reusable pipeline for human-scale explainer videos, combining 3D scenes, 2D animation, narration, music, and sound effects.",
+    "tagline": "Big questions. Human consequences.",
+    "features": [
+      [
+        "Start with the story",
+        "A script and direction card describe what happens to people in a speculative scenario."
+      ],
+      [
+        "One timeline",
+        "Voice lengths and script beats produce a shared timing source for scenes, captions, sound, and final composition."
+      ],
+      [
+        "Two visual languages",
+        "Blender provides human-scale worlds and space shots; Skia supports explanatory 2D scenes."
+      ],
+      [
+        "Sound as part of the scene",
+        "Synthesized music, ambience, effects, and narration are mixed with deliberate ducking."
+      ],
+      [
+        "Inspect before rendering",
+        "Contact sheets and staged scene checks catch timing and composition problems before a long final render."
+      ],
+      [
+        "Reusable production tools",
+        "Pipeline code, assets, and worked examples support the next video instead of starting from scratch."
+      ]
+    ],
+    "architecture": [
+      [
+        "Plan",
+        "Script, voice, and a direction card establish the story and timing."
+      ],
+      [
+        "Create",
+        "Blender and Skia build visual beats alongside narration and synthesized audio."
+      ],
+      [
+        "Compose",
+        "A shared timeline drives captions, cuts, mixing, and final video output."
+      ]
+    ],
+    "decision": [
+      "Timing should have one source",
+      "Deriving scene durations from a shared timeline keeps narration, captions, and effects from drifting as a video changes."
+    ],
+    "status": "A private Windows-oriented production toolkit. Rendered videos and audio are not part of the portfolio source; the kit currently requires a local Blender/Python toolchain. Ask about the work through the contact page.",
+    "playUrl": null,
+    "metrics": [],
+    "details": [
+      "A script and direction card describe what happens to people in a speculative scenario.",
+      "Voice lengths and script beats produce a shared timing source for scenes, captions, sound, and final composition.",
+      "Blender provides human-scale worlds and space shots; Skia supports explanatory 2D scenes.",
+      "Synthesized music, ambience, effects, and narration are mixed with deliberate ducking.",
+      "Contact sheets and staged scene checks catch timing and composition problems before a long final render.",
+      "Pipeline code, assets, and worked examples support the next video instead of starting from scratch."
+    ],
+    "deliverableSteps": []
+  }
+]

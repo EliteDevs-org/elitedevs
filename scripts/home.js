@@ -9,16 +9,16 @@
     return;
   }
 
-  // Pick most important projects to display (6 visible, the rest behind Show More)
+  // Eight featured projects: six visible, two behind Show More.
   const featuredIds = [
-    "dh-metrozone",
-    "zoande-brokersim",
+    "zoande-5d-chess",
+    "zoande-ironfronts",
+    "zoande-overrun",
     "zoande-stellarfronts",
     "dima-tab-sorter-pro",
+    "dh-railnet-ai",
     "dima-focus-blocker",
-    "dima-human-doc-typer",
-    "pablo-pocketvault",
-    "zoande-paperpoly"
+    "pablo-pocketvault"
   ];
   
   const featuredOrder = new Map(featuredIds.map((id, index) => [id, index]));
@@ -51,7 +51,7 @@
       ? `<img src="${extIconMap[project.id]}" alt="${project.title} icon" style="width:40px;height:40px;border-radius:10px;margin-bottom:0.75rem;display:block;object-fit:cover;" />`
       : project.id === "pablo-pocketvault"
       ? pocketVaultLogo
-      : "";
+      : `<div aria-hidden="true" style="font-size:32px;color:#2c5f5d;margin-bottom:.75rem">${project.category === "games" ? "◈" : "⌁"}</div>`;
     const primaryBtn = project.accessUrl
       ? `<a class="button ghost" href="${project.accessUrl}">${project.accessLabel || "Request Access"}</a>`
       : project.playUrl
