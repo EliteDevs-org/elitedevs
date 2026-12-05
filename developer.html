@@ -57,6 +57,9 @@
         </div>
 
         <div class="metric-grid">
+          <article class="metric-card"><p>Optional detailed page views</p><strong id="metric-activity-views">-</strong></article>
+          <article class="metric-card"><p>Detailed link clicks</p><strong id="metric-activity-clicks">-</strong></article>
+          <article class="metric-card"><p>Average visible time</p><strong id="metric-visible-time">-</strong></article>
           <article class="metric-card"><p>Website views</p><strong id="metric-pageviews">-</strong></article>
           <article class="metric-card"><p>Chrome store clicks</p><strong id="metric-chrome-clicks">-</strong></article>
           <article class="metric-card"><p>Edge store clicks</p><strong id="metric-edge-clicks">-</strong></article>
@@ -83,6 +86,19 @@
         </div>
 
         <div class="dashboard-grid">
+          <section class="developer-panel link-metrics-panel">
+            <h2>Recent page activity</h2>
+            <p>Only visitors who allow optional statistics appear here. Visible time excludes hidden tabs. City/country is approximate and can be unavailable. Dates and times use your device’s timezone.</p>
+            <div class="table-wrap"><table class="activity-table"><thead><tr><th>Date / time</th><th>Page / version</th><th>Action / link</th><th>City / country</th><th>Visible time</th></tr></thead><tbody id="activity-body"></tbody></table></div>
+          </section>
+          <section class="developer-panel link-metrics-panel">
+            <h2>Time by page</h2>
+            <div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th><th>Average visible time</th><th>Average time open</th></tr></thead><tbody id="page-time-body"></tbody></table></div>
+          </section>
+          <section class="developer-panel link-metrics-panel">
+            <h2>Detailed clicks by destination</h2><p>Actual link presses from consenting pages. Store redirect totals below count arrivals at the redirect, so delivery failures can cause these totals to differ.</p>
+            <div class="table-wrap"><table><thead><tr><th>Link destination</th><th>Clicks</th></tr></thead><tbody id="activity-links-body"></tbody></table></div>
+          </section>
           <section class="developer-panel"><h2>Website views by page</h2><p>Counts measure page views and store link clicks, not extension installs.</p><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="pageviews-body"></tbody></table></div></section>
           <section class="developer-panel">
             <div class="panel-heading">
@@ -109,7 +125,7 @@
 
           <section class="developer-panel link-metrics-panel">
             <h2>Clicks by link</h2>
-            <p>Each link below counts visits before opening its Chrome or Edge listing. Repeat clicks count again; these are not unique visitors or installs.</p>
+            <p>Each link below counts arrivals before opening its Chrome or Edge listing. Repeat visits count again; these are not unique visitors or installs.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Extension</th><th>Destination</th><th>Tracked link</th><th>Clicks</th></tr></thead>

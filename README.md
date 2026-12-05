@@ -115,7 +115,7 @@ Run website checks with `node --test tests/*.test.cjs`.
 ## Cloudflare and Raspberry Pi deployment
 
 The production Worker `elitedevs-site` serves the website, playable projects and
-extension landing routes. Requests for the four `/api/` endpoints are forwarded
+extension landing routes. Requests for the five `/api/` endpoints are forwarded
 to `api.elitedevs.org` through the EliteDevs tunnel. The Worker has no receiver
 credentials. The existing Vercel configuration remains available for rollback.
 
@@ -132,3 +132,16 @@ credentials. The existing Vercel configuration remains available for rollback.
   storage and contact email worker continue to run on the Pi.
 - Verify with a GET to `https://api.elitedevs.org/health`, a visit posted to the
   website's `/api/website-visit` endpoint, and the password-protected dashboard.
+
+
+### Optional detailed page statistics
+
+The public homepage, About, Contact and all project pages load the bundled collector. A first visit offers Allow statistics / No thanks. Only the choice is remembered in local storage; a random page-view ID lasts in memory for that open page. The developer dashboard is never collected. See `/analytics-privacy` for the disclosure.
+
+After consent, `/api/activity-event` records page views, clicked link/control, server date/time, approximate city/country supplied by hosting headers, cumulative visible milliseconds and elapsed open time. Queries/fragments, form contents, credentials and persistent visitor IDs are excluded. Background tabs do not increase visible time. A 30-second heartbeat and hide/close events provide best-effort timing; the receiver takes the maximum per view instead of adding duplicate reports. Consent revocation and DNT/GPC stop collection.
+
+The dashboard adds recent activity, exact link destinations/counts, approximate locations and average visible/open time per page. These opt-in activity counts and the existing public store-redirect arrival counts measure different steps and may differ when a request is blocked or interrupted. Unsupported receiver fields remain Unavailable.
+
+`RECEIVER_ACTIVITY_URL` is optional and defaults to the sibling `/api/activity-event` route of `RECEIVER_EXTENSION_CLICK_URL`. No paid analytics product or additional receiver dependency is used. Deploy the companion receiver first, then verify the website and real packaged extension flows before store submission. Update store privacy disclosures for optional website activity and approximate location collection.
+
+

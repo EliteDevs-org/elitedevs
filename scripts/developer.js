@@ -52,7 +52,39 @@
     return value || "-";
   }
 
+  function duration(ms) {
+    if (!Number.isFinite(ms)) return 'Unavailable';
+    const seconds=Math.max(0,Math.round(ms/1000));
+    return seconds<60 ? `${seconds}s` : `${Math.floor(seconds/60)}m ${seconds%60}s`;
+  }
+
+  function textRow(body,values) {
+    const row=document.createElement('tr');
+    for(const value of values){const cell=document.createElement('td');cell.textContent=String(value);row.appendChild(cell);}
+    body.appendChild(row);
+  }
+
+  function renderActivity(activity) {
+    document.getElementById('metric-activity-views').textContent=activity?.views ?? 'Unavailable';
+    document.getElementById('metric-activity-clicks').textContent=activity?.link_clicks ?? 'Unavailable';
+    document.getElementById('metric-visible-time').textContent=activity ? duration(activity.views ? activity.visible_ms/activity.views : 0) : 'Unavailable';
+    const recent=document.getElementById('activity-body'),times=document.getElementById('page-time-body'),links=document.getElementById('activity-links-body');
+    recent.replaceChildren();times.replaceChildren();links.replaceChildren();
+    if(!activity){textRow(recent,['Receiver update required.','','','','']);textRow(times,['Receiver update required.','','','']);textRow(links,['Receiver update required.','']);return;}
+    for(const event of activity.recent||[]){
+      const location=[event.location?.city,event.location?.country].filter(Boolean).join(', ')||'Unavailable';
+      const action=event.event_type==='page_view'?'Page opened':`${event.event_type==='link_click'?'Link':'Button'}: ${event.target||event.control||'Unknown'}`;
+      textRow(recent,[formatTime(event.occurred_at),`${event.page}${event.version?' · v'+event.version:''}`,action,location,duration(event.visible_ms)]);
+    }
+    if(!recent.children.length)textRow(recent,['No optional activity recorded yet.','','','','']);
+    for(const [page,value] of Object.entries(activity.by_page||{}).sort((a,b)=>b[1].views-a[1].views))textRow(times,[page,value.views,duration(value.views?value.visible_ms/value.views:0),duration(value.views?value.elapsed_ms/value.views:0)]);
+    if(!times.children.length)textRow(times,['No page timings recorded yet.','','','']);
+    for(const [target,count] of Object.entries(activity.by_link||{}).sort((a,b)=>b[1]-a[1]))textRow(links,[target,count]);
+    if(!links.children.length)textRow(links,['No detailed link clicks recorded yet.','']);
+  }
+
   function renderMetrics(metrics) {
+    renderActivity(metrics.activity);
     const byExtension = metrics.by_extension || {};
     document.getElementById("metric-total-clicks").textContent = metrics.total_clicks ?? 0;
     document.getElementById("metric-focus-clicks").textContent = byExtension["focus-blocker"] ?? 0;

@@ -10,6 +10,7 @@ await mkdir(staging, { recursive: true });
 for (const name of [
   'index.html', 'about.html', 'contact.html', 'developer.html',
   'extension-chromewebstore.html', 'favicon.png', 'data', 'images',
+  'analytics-privacy.html',
   'play', 'projects', 'resources', 'scripts', 'styles',
 ]) {
   await cp(new URL(name, root), new URL(name, staging), {
@@ -20,3 +21,4 @@ for (const name of [
     },
   });
 }
+

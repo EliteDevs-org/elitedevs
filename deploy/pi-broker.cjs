@@ -4,6 +4,7 @@ const receiver = 'http://127.0.0.1:8080';
 process.env.RECEIVER_CONTACT_URL = receiver + '/api/contact';
 process.env.RECEIVER_EXTENSION_CLICK_URL = receiver + '/api/extension-click';
 process.env.RECEIVER_WEBSITE_VISIT_URL = receiver + '/api/website-visit';
+process.env.RECEIVER_ACTIVITY_URL = receiver + '/api/activity-event';
 process.env.RECEIVER_DEVELOPER_METRICS_URL = receiver + '/api/developer/metrics';
 process.env.ALLOWED_ORIGINS = 'https://elitedevs.org,https://www.elitedevs.org';
 if (!process.env.RECEIVER_TOKEN || !process.env.DEVELOPER_PASSWORD) {
@@ -15,6 +16,7 @@ const routes = new Map([
   ['/api/developer-metrics', require('../api/developer-metrics.js')],
   ['/api/extension-click', require('../api/extension-click.js')],
   ['/api/website-visit', require('../api/website-visit.js')],
+  ['/api/activity-event', require('../api/activity-event.js')],
 ]);
 const MAX_BODY_BYTES = 16_384;
 
@@ -68,3 +70,4 @@ const server = createServer(async (request, response) => {
 
 server.requestTimeout = 15_000;
 server.listen(8091, '127.0.0.1');
+
