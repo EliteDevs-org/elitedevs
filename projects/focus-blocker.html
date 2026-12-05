@@ -159,7 +159,9 @@
       @media (max-width: 720px) { .cta-section { grid-template-columns: 1fr; } }
 
       .cta-button {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
         background: #D97634;
         color: white;
         padding: 0.9rem 1.8rem;
@@ -213,6 +215,7 @@
       }
       .highlight-box p { margin: 0; font-size: 1rem; line-height: 1.7; color: #333; }
     </style>
+    <script defer src="/scripts/analytics.js"></script>
   </head>
   <body>
     <!-- Navigation -->
@@ -244,7 +247,14 @@
           Privacy-first website blocking using the Declarative Net Request API. Block what distracts you. Nothing leaves your device.
         </p>
         <div class="hero-actions">
-          <a href="/focus-blocker/chromewebstore" class="cta-button">Download Now (Chrome)</a>
+          <a href="/focus-blocker/chromewebstore" rel="noopener noreferrer" class="cta-button">
+            <img src="/images/logo-chrome.png" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
+            Add to Chrome
+          </a>
+          <a href="/focus-blocker/edgeaddons" rel="noopener noreferrer" class="cta-button" style="background: transparent; border: 1px solid #1a1a1a; color: #1a1a1a;">
+            <img src="/images/logo-edge.png" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
+            Add to Edge
+          </a>
         </div>
 
         <div class="project-stats">
@@ -385,11 +395,11 @@
           <p style="font-size: 0.85rem; color: #a0a0a0; margin: 0;">113+ installs across 22 countries</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-end;">
-          <a href="https://chromewebstore.google.com/detail/focus-blocker-dnr-redirec/dlbjkoeipepfliekbhiojgalkbdhhogi" target="_blank" class="cta-button" style="display: flex; align-items: center; gap: 0.7rem; white-space: nowrap;">
+          <a href="/focus-blocker/chromewebstore" rel="noopener noreferrer" class="cta-button" style="display: flex; align-items: center; gap: 0.7rem; white-space: nowrap;">
             <img src="../images/logo-chrome.png" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
             Add to Chrome
           </a>
-          <a href="https://microsoftedge.microsoft.com/addons/detail/focus-blocker-dnr-redire/blbdfgcopalolnckkhfbdnnfpmaillpl" target="_blank" class="cta-button" style="background: transparent; border: 1px solid #f3efe8; color: #f3efe8; display: flex; align-items: center; gap: 0.7rem; white-space: nowrap;">
+          <a href="/focus-blocker/edgeaddons" rel="noopener noreferrer" class="cta-button" style="background: transparent; border: 1px solid #f3efe8; color: #f3efe8; display: flex; align-items: center; gap: 0.7rem; white-space: nowrap;">
             <img src="../images/logo-edge.png" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
             Add to Edge
           </a>

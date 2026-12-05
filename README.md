@@ -79,22 +79,35 @@ Developer dashboard:
 - `POST /api/developer-metrics` validates `DEVELOPER_PASSWORD`.
 - If `RECEIVER_DEVELOPER_METRICS_URL` is configured, the broker requests metrics from the receiver service.
 
-Tracked Chrome Web Store redirects:
+Tracked store redirects (Chrome and Edge):
 
 - `/focus-blocker/chromewebstore` -> Focus Blocker (DNR Redirect)
 - `/tab-sorter-pro/chromewebstore` -> Tab Sorter Pro
 - `/human-doc-typer/chromewebstore` -> HumanDocTyper
+- `/focus-blocker/edgeaddons` -> FocusBlocker for Edge
+- `/tab-sorter-pro/edgeaddons` -> Tab Sorter Pro for Edge
+- `/human-doc-typer/edgeaddons` -> Human Doc Typer for Edge
 
 Redirect click tracking:
 
 - Browser sends a compact event to `POST /api/extension-click` using `sendBeacon` when available.
-- The broker adds server-side IP and coarse Vercel geo headers: country, region, and city when available.
+- The broker forwards the known extension, canonical product name, pathname and timestamps. IP, location and user-agent fields are left empty for compatibility with the existing receiver schema.
 - If `RECEIVER_EXTENSION_CLICK_URL` is configured, the broker forwards the event to the receiver service with a short timeout.
+- Redirects continue even if recording fails. Clicks on first-party redirect links are counted by the redirect page only, avoiding a second count from the website collector.
+- The homepage, About, Contact and the three extension project pages record anonymous page views using `/api/website-visit`. Query strings, referrers, IP addresses, cookies and persistent visitor IDs are not collected. Do Not Track and Global Privacy Control disable the browser collector. Private dashboard views are excluded.
+- This uses the existing receiver's daily JSONL files, with no paid Vercel Analytics product or SDK.
 
 Additional environment variables:
 
 - `DEVELOPER_PASSWORD`: password required for `/developer`.
 - `RECEIVER_DEVELOPER_METRICS_URL`: receiver endpoint for dashboard metrics.
 - `RECEIVER_EXTENSION_CLICK_URL`: receiver endpoint for extension click events.
+- `RECEIVER_WEBSITE_VISIT_URL`: optional website-view endpoint. If omitted, `/api/website-visit` is derived from the existing `/api/extension-click` receiver URL.
 - `EXTENSION_CLICK_TIMEOUT_MS`: optional click receiver timeout, default `900`.
 - `DEVELOPER_METRICS_TIMEOUT_MS`: optional dashboard receiver timeout, default `5000`.
+
+Owner dashboard: **https://www.elitedevs.org/developer** (the existing password is required). It shows website views by page, counts for each of the six tracked links, totals by extension/store and recent click times. These measure requests and clicks, not unique users or installs. Repeated clicks count again. Legacy clicks without a store pathname are attributed to Chrome, matching the original Chrome-only routes.
+
+Deploy the companion `Zoande/receiver_api` update and restart that service before verifying the new counters. Until then, new fields display `Unavailable`, and failed storage is never presented as successful analytics. Keep existing storage files and secrets; no new paid service or credential is required. GitHub auto-deployment of this website does not restart the separately hosted receiver.
+
+Run website checks with `node --test tests/*.test.cjs`.

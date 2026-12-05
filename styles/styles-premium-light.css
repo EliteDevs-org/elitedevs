@@ -340,6 +340,15 @@ body {
   padding: 8.5rem 0 4rem;
 }
 
+.developer-page [hidden] {
+  display: none !important;
+}
+
+.link-metrics-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
 .redirect-shell {
   display: grid;
   min-height: 100vh;
@@ -423,7 +432,7 @@ body {
 
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
@@ -448,11 +457,20 @@ body {
   line-height: 1;
 }
 
+.metric-card #metric-latest-click {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  line-height: 1.35;
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
   gap: 1.25rem;
   align-items: start;
+}
+
+.dashboard-grid > .developer-panel {
+  min-width: 0;
 }
 
 .panel-heading {
@@ -516,6 +534,20 @@ body {
 }
 
 @media (max-width: 700px) {
+  .developer-page .nav-container {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .developer-page .nav-menu {
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .developer-page .developer-panel {
+    padding: 1.25rem;
+  }
+
   .developer-shell {
     width: min(100% - 24px, 1180px);
     padding-top: 7.5rem;
