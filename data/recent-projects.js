@@ -4,7 +4,7 @@ window.PROJECTS.push(...[
     "id": "zoande-5d-chess",
     "slug": "5d-chess",
     "title": "5D Chess",
-    "owner": "Pablo · contributions from Dima",
+    "owner": "Pablo",
     "repoUrl": "https://github.com/Zoande/5d-chess",
     "category": "games",
     "tech": [
@@ -95,7 +95,7 @@ window.PROJECTS.push(...[
     "id": "zoande-ironfronts",
     "slug": "ironfronts",
     "title": "IronFronts",
-    "owner": "Pablo",
+    "owner": "Dima & Pablo",
     "repoUrl": "https://github.com/Zoande/ironfronts",
     "category": "games",
     "tech": [
@@ -187,7 +187,7 @@ window.PROJECTS.push(...[
     "id": "zoande-overrun",
     "slug": "overrun",
     "title": "Overrun",
-    "owner": "Dima & Pablo",
+    "owner": "Dima",
     "repoUrl": "https://github.com/Zoande/Overrun",
     "category": "games",
     "tech": [
