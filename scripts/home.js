@@ -9,7 +9,7 @@
     return;
   }
 
-  // Eight featured projects: six visible, two behind Show More.
+  // Nine featured projects: six visible, three behind Show More.
   const featuredIds = [
     "zoande-5d-chess",
     "zoande-ironfronts",
@@ -18,7 +18,8 @@
     "dima-tab-sorter-pro",
     "dh-railnet-ai",
     "dima-focus-blocker",
-    "pablo-pocketvault"
+    "pablo-pocketvault",
+    "dima-human-doc-typer"
   ];
   
   const featuredOrder = new Map(featuredIds.map((id, index) => [id, index]));
@@ -52,11 +53,15 @@
       : project.id === "pablo-pocketvault"
       ? pocketVaultLogo
       : `<div aria-hidden="true" style="font-size:32px;color:#2c5f5d;margin-bottom:.75rem">${project.category === "games" ? "◈" : "⌁"}</div>`;
-    const primaryBtn = project.accessUrl
+    const storeButtons = project.chromeUrl && project.edgeUrl
+      ? `<a class="button ghost" href="${project.chromeUrl}" target="_blank" rel="noopener noreferrer" style="gap:0.45rem;padding:0.8rem 0.65rem;"><img src="/images/logo-chrome.png" alt="" aria-hidden="true" width="18" height="18" />Add to Chrome</a>` +
+        `<a class="button ghost" href="${project.edgeUrl}" target="_blank" rel="noopener noreferrer" style="gap:0.45rem;padding:0.8rem 0.65rem;"><img src="/images/logo-edge.png" alt="" aria-hidden="true" width="18" height="18" />Add to Edge</a>`
+      : "";
+    const primaryBtn = storeButtons || (project.accessUrl
       ? `<a class="button ghost" href="${project.accessUrl}">${project.accessLabel || "Request Access"}</a>`
       : project.playUrl
       ? `<a class="button ghost" href="${project.playUrl}" target="_blank" rel="noopener noreferrer">Play Now</a>`
-      : `<a class="button ghost" href="${externalLink}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`;
+      : `<a class="button ghost" href="${externalLink}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`);
     return `
       <article
         class="project-card"
@@ -70,9 +75,9 @@
         <h3>${project.title}</h3>
         <p class="summary">${project.summary}</p>
         <div class="chip-row">${tech}</div>
-        <div class="card-actions">
+        <div class="card-actions${storeButtons ? " extension-card-actions" : ""}"${storeButtons ? ' style="flex-wrap:wrap;gap:0.75rem;"' : ""}>
           ${primaryBtn}
-          <a class="button" href="projects/${project.id.replace(/^(dh|dima|pablo|zoande)-/, '')}">Open Page</a>
+          <a class="button" href="projects/${project.id.replace(/^(dh|dima|pablo|zoande)-/, '')}"${storeButtons ? ' style="flex-basis:100%;"' : ""}>Open Page</a>
         </div>
       </article>
     `;

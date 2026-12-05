@@ -1,23 +1,43 @@
-const METRICS_TIMEOUT_MS = Number(process.env.DEVELOPER_METRICS_TIMEOUT_MS || 5000);
+const MAX_BODY_BYTES = 4096;
+const timeout = Number(process.env.DEVELOPER_METRICS_TIMEOUT_MS || 5000);
+const METRICS_TIMEOUT_MS = Number.isFinite(timeout) && timeout > 0
+  ? Math.min(10000, Math.max(100, Math.trunc(timeout)))
+  : 5000;
+
+function header(req, name) {
+  const value = (req.headers || {})[name.toLowerCase()];
+  return Array.isArray(value) ? value[0] : value || "";
+}
+
+function originAllowed(req) {
+  const origin = header(req, "origin");
+  const configured = process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN;
+  const allowed = (configured || "https://elitedevs.org,https://www.elitedevs.org")
+    .split(",").map((value) => value.trim()).filter(Boolean);
+  return !origin || allowed.includes(origin);
+}
 
 function parseBody(req) {
-  if (!req.body) {
-    return {};
+  let body = req.body;
+  if (Number(header(req, "content-length")) > MAX_BODY_BYTES) {
+    throw new RangeError("payload_too_large");
   }
 
-  if (typeof req.body === "object") {
-    return req.body;
+  if (Buffer.isBuffer(body)) {
+    if (body.length > MAX_BODY_BYTES) throw new RangeError("payload_too_large");
+    body = JSON.parse(body.toString("utf8"));
+  } else if (typeof body === "string") {
+    if (Buffer.byteLength(body, "utf8") > MAX_BODY_BYTES) throw new RangeError("payload_too_large");
+    body = JSON.parse(body);
   }
 
-  if (typeof req.body === "string") {
-    return JSON.parse(req.body);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    throw new TypeError("invalid_payload");
   }
-
-  if (Buffer.isBuffer(req.body)) {
-    return JSON.parse(req.body.toString("utf8"));
+  if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_BODY_BYTES) {
+    throw new RangeError("payload_too_large");
   }
-
-  return {};
+  return body;
 }
 
 module.exports = async function handler(req, res) {
@@ -29,20 +49,33 @@ module.exports = async function handler(req, res) {
       message: "Only POST is supported.",
     });
   }
+  if (!originAllowed(req)) {
+    return res.status(403).json({ error: "origin_not_allowed" });
+  }
 
   let body;
   try {
     body = parseBody(req);
-  } catch {
-    return res.status(400).json({
-      error: "invalid_json",
-      message: "Request payload must be valid JSON.",
+  } catch (error) {
+    const tooLarge = error instanceof RangeError;
+    const invalidPayload = error instanceof TypeError;
+    return res.status(tooLarge ? 413 : 400).json({
+      error: tooLarge ? "payload_too_large" : invalidPayload ? "invalid_payload" : "invalid_json",
+      message: tooLarge ? "Request payload is too large." : "Request payload must be a JSON object.",
     });
   }
 
   const configuredPassword = process.env.DEVELOPER_PASSWORD;
-  const submittedPassword = String(body.password || "");
-  if (!configuredPassword || submittedPassword !== configuredPassword) {
+  if (!configuredPassword) {
+    return res.status(503).json({
+      configured: false,
+      error: "analytics_not_configured",
+      message: "Developer dashboard is unavailable because its password is not configured.",
+    });
+  }
+
+  const submittedPassword = typeof body.password === "string" && body.password.length <= 1024 ? body.password : "";
+  if (submittedPassword !== configuredPassword) {
     return res.status(401).json({
       error: "unauthorized",
       message: "Invalid dashboard password.",
@@ -51,17 +84,10 @@ module.exports = async function handler(req, res) {
 
   const receiverUrl = process.env.RECEIVER_DEVELOPER_METRICS_URL;
   if (!receiverUrl) {
-    return res.status(200).json({
-      metrics: {
-        total_clicks: 0,
-        by_extension: {
-          "focus-blocker": 0,
-          "tab-sorter-pro": 0,
-          "human-doc-typer": 0,
-        },
-        latest_click: null,
-        recent_clicks: [],
-      },
+    return res.status(503).json({
+      configured: false,
+      error: "analytics_not_configured",
+      message: "Click analytics are unavailable because the metrics receiver is not configured.",
     });
   }
 
