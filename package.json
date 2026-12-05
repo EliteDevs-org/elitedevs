@@ -5,9 +5,14 @@
   "description": "EliteDevs project hub - static site.",
   "scripts": {
     "dev": "serve -l 3000 .",
-    "start": "serve -l 3000 ."
+    "start": "serve -l 3000 .",
+    "build:cloudflare": "node deploy/stage-client.mjs && cf build",
+    "deploy:cloudflare": "cf deploy --prebuilt"
   },
   "devDependencies": {
-    "serve": "^14.2.4"
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "cf": "1.0.0-rc.7",
+    "serve": "^14.2.4",
+    "vite": "8.4.1"
   }
 }

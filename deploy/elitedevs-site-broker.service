@@ -1,0 +1,15 @@
+[Unit]
+Description=EliteDevs website API broker
+After=network.target
+
+[Service]
+Type=simple
+User=pablo
+WorkingDirectory=/opt/elitedevs/site-broker
+ExecStart=/usr/bin/node --env-file=/home/pablo/receiver_api/.env deploy/pi-broker.cjs
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

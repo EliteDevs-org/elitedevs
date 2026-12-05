@@ -111,3 +111,24 @@ Owner dashboard: **https://www.elitedevs.org/developer** (the existing password 
 Deploy the companion `Zoande/receiver_api` update and restart that service before verifying the new counters. Until then, new fields display `Unavailable`, and failed storage is never presented as successful analytics. Keep existing storage files and secrets; no new paid service or credential is required. GitHub auto-deployment of this website does not restart the separately hosted receiver.
 
 Run website checks with `node --test tests/*.test.cjs`.
+
+## Cloudflare and Raspberry Pi deployment
+
+The production Worker `elitedevs-site` serves the website, playable projects and
+extension landing routes. Requests for the four `/api/` endpoints are forwarded
+to `api.elitedevs.org` through the EliteDevs tunnel. The Worker has no receiver
+credentials. The existing Vercel configuration remains available for rollback.
+
+- Build the site with `npm ci` and `npm run build:cloudflare`. Deploy the output
+  with `npm run deploy:cloudflare` using an authorized Cloudflare CLI profile.
+  Validate both production hostnames after deploying.
+- For API changes, install the `api/` directory and `deploy/pi-broker.cjs` to
+  `/opt/elitedevs/site-broker` on the Pi. Install the systemd unit in
+  `deploy/elitedevs-site-broker.service` and restart only that unit. The broker
+  listens at `127.0.0.1:8091` and loads the receiver's existing private .env
+  file on the Pi. It calls the receiver over loopback on port 8080.
+- The EliteDevs tunnel serves `api.elitedevs.org` from port 8091 and keeps the
+  existing `ingest.elitedevs.org` route for port 8080. The receiver, analytics
+  storage and contact email worker continue to run on the Pi.
+- Verify with a GET to `https://api.elitedevs.org/health`, a visit posted to the
+  website's `/api/website-visit` endpoint, and the password-protected dashboard.
