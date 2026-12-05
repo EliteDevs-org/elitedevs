@@ -16,32 +16,41 @@
 
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const extensionId = pathParts[0] || "";
-  const extension = extensions[extensionId];
+  const extension = Object.hasOwn(extensions, extensionId) ? extensions[extensionId] : null;
+  const store = pathParts[1] === 'chromewebstore' ? 'chrome' : pathParts[1] === 'edgeaddons' ? 'edge' : null;
+  const edgeUrls = {
+    'tab-sorter-pro':'https://microsoftedge.microsoft.com/addons/detail/knijhblmdgkokapjnghamplmlpmiohpm',
+    'human-doc-typer':'https://microsoftedge.microsoft.com/addons/detail/ifkmhllgkeemkllfmphclanamonaaefd',
+    'focus-blocker':'https://microsoftedge.microsoft.com/addons/detail/blbdfgcopalolnckkhfbdnnfpmaillpl'
+  };
   const status = document.getElementById("redirect-status");
 
   function redirectNow(targetUrl) {
     window.location.replace(targetUrl);
   }
 
-  if (!extension) {
+  if (!extension || !store || pathParts.length !== 2) {
     if (status) {
       status.textContent = "Unknown extension link.";
     }
     return;
   }
 
-  if (status) {
-    status.textContent = `Redirecting to ${extension.name}...`;
-  }
+  const targetUrl = store === 'edge' ? edgeUrls[extensionId] : extension.url;
+  const manual = document.getElementById('redirect-manual');
+  if (manual) { manual.href = targetUrl; manual.hidden = false; }
+  if (status) status.textContent = `Opening ${extension.name} in ${store === 'chrome' ? 'Chrome Web Store' : 'Edge Add-ons'}…`;
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) { redirectNow(targetUrl); return; }
 
   const payload = JSON.stringify({
     extension: extensionId,
+    store,
     extension_name: extension.name,
     client_timestamp: new Date().toISOString(),
     path: window.location.pathname,
   });
 
-  const fallback = window.setTimeout(() => redirectNow(extension.url), 350);
+  const fallback = window.setTimeout(() => redirectNow(targetUrl), 350);
 
   try {
     if (navigator.sendBeacon) {
@@ -49,9 +58,11 @@
         "/api/extension-click",
         new Blob([payload], { type: "application/json" })
       );
-      window.clearTimeout(fallback);
-      window.setTimeout(() => redirectNow(extension.url), accepted ? 75 : 0);
-      return;
+      if (accepted) {
+        window.clearTimeout(fallback);
+        window.setTimeout(() => redirectNow(targetUrl), 75);
+        return;
+      }
     }
 
     fetch("/api/extension-click", {
@@ -59,12 +70,15 @@
       headers: { "content-type": "application/json" },
       body: payload,
       keepalive: true,
-    }).finally(() => {
+    }).then(() => {
       window.clearTimeout(fallback);
-      redirectNow(extension.url);
+      redirectNow(targetUrl);
+    }, () => {
+      window.clearTimeout(fallback);
+      redirectNow(targetUrl);
     });
   } catch {
     window.clearTimeout(fallback);
-    redirectNow(extension.url);
+    redirectNow(targetUrl);
   }
 })();

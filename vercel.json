@@ -3,6 +3,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/focus-blocker/edgeaddons", "destination": "/extension-chromewebstore.html" },
+    { "source": "/tab-sorter-pro/edgeaddons", "destination": "/extension-chromewebstore.html" },
+    { "source": "/human-doc-typer/edgeaddons", "destination": "/extension-chromewebstore.html" },
     {
       "source": "/",
       "destination": "/index.html"

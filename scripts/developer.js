@@ -59,25 +59,49 @@
     document.getElementById("metric-tab-clicks").textContent = byExtension["tab-sorter-pro"] ?? 0;
     document.getElementById("metric-human-doc-clicks").textContent = byExtension["human-doc-typer"] ?? 0;
     document.getElementById("metric-latest-click").textContent = formatTime(metrics.latest_click);
+    document.getElementById('metric-pageviews').textContent = Number.isFinite(metrics.total_pageviews) ? metrics.total_pageviews : 'Unavailable';
+    document.getElementById('metric-chrome-clicks').textContent = Number.isFinite(metrics.by_store?.chrome) ? metrics.by_store.chrome : 'Unavailable';
+    document.getElementById('metric-edge-clicks').textContent = Number.isFinite(metrics.by_store?.edge) ? metrics.by_store.edge : 'Unavailable';
+    const links = document.getElementById('link-clicks-body');
+    links.replaceChildren();
+    for (const extension of ['focus-blocker', 'tab-sorter-pro', 'human-doc-typer']) {
+      for (const [route, store] of [['chromewebstore', 'Chrome Web Store'], ['edgeaddons', 'Microsoft Edge Add-ons']]) {
+        const path = `/${extension}/${route}`;
+        const row = document.createElement('tr');
+        for (const value of [extensionLabel(extension), store]) {
+          const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+        }
+        const linkCell = document.createElement('td'), link = document.createElement('a');
+        link.href = path; link.textContent = `elitedevs.org${path}`; linkCell.appendChild(link); row.appendChild(linkCell);
+        const count = document.createElement('td');
+        count.textContent = Number.isFinite(metrics.by_link?.[path]) ? String(metrics.by_link[path]) : 'Unavailable';
+        row.appendChild(count); links.appendChild(row);
+      }
+    }
+    const pages = document.getElementById('pageviews-body');
+    pages.replaceChildren();
+    const pageRows = Object.entries(metrics.by_path || {}).sort((a,b) => b[1]-a[1]);
+    for (const [path, count] of pageRows) {
+      const row = document.createElement('tr');
+      for (const value of [path, count]) { const cell=document.createElement('td');cell.textContent=String(value);row.appendChild(cell); }
+      pages.appendChild(row);
+    }
+    if (!pageRows.length) { const row=document.createElement('tr'), cell=document.createElement('td');cell.colSpan=2;cell.textContent=Number.isFinite(metrics.total_pageviews)?'No website views recorded yet.':'Website counts need the receiver update.';row.appendChild(cell);pages.appendChild(row); }
 
     const recentClicks = Array.isArray(metrics.recent_clicks) ? metrics.recent_clicks : [];
     if (recentClicks.length === 0) {
-      recentClicksBody.innerHTML = '<tr><td colspan="3">No extension clicks recorded yet.</td></tr>';
+      recentClicksBody.replaceChildren();
+      const row=document.createElement('tr'), cell=document.createElement('td');cell.colSpan=3;cell.textContent='No extension clicks recorded yet.';row.appendChild(cell);recentClicksBody.appendChild(row);
       return;
     }
 
-    recentClicksBody.innerHTML = recentClicks
-      .map((click) => {
-        const location = click.location || click.country || "Unknown";
-        return `
-          <tr>
-            <td>${formatTime(click.clicked_at || click.time)}</td>
-            <td>${extensionLabel(click.extension)}</td>
-            <td>${location}</td>
-          </tr>
-        `;
-      })
-      .join("");
+    recentClicksBody.replaceChildren();
+    for(const click of recentClicks) {
+      const row=document.createElement('tr');
+      const store=click.store==='edge'?'Edge':click.store==='chrome'?'Chrome':'Not recorded';
+      for(const value of [formatTime(click.clicked_at||click.time),extensionLabel(click.extension),store]) {const cell=document.createElement('td');cell.textContent=String(value);row.appendChild(cell);}
+      recentClicksBody.appendChild(row);
+    }
   }
 
   async function loadMetrics(password) {
