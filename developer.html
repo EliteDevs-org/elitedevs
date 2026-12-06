@@ -57,14 +57,14 @@
         </div>
 
         <div class="metric-grid">
-          <article class="metric-card"><p>Optional detailed page views</p><strong id="metric-activity-views">-</strong></article>
+          <article class="metric-card"><p>Retained detailed page views</p><strong id="metric-activity-views">-</strong></article>
           <article class="metric-card"><p>Detailed link clicks</p><strong id="metric-activity-clicks">-</strong></article>
           <article class="metric-card"><p>Average visible time</p><strong id="metric-visible-time">-</strong></article>
-          <article class="metric-card"><p>Website views</p><strong id="metric-pageviews">-</strong></article>
+          <article class="metric-card"><p>Retained website views (including archive)</p><strong id="metric-pageviews">-</strong></article>
           <article class="metric-card"><p>Chrome store clicks</p><strong id="metric-chrome-clicks">-</strong></article>
           <article class="metric-card"><p>Edge store clicks</p><strong id="metric-edge-clicks">-</strong></article>
           <article class="metric-card">
-            <p>Total Extension Clicks</p>
+            <p>Retained Extension Clicks</p>
             <strong id="metric-total-clicks">-</strong>
           </article>
           <article class="metric-card">
@@ -88,7 +88,7 @@
         <div class="dashboard-grid">
           <section class="developer-panel link-metrics-panel">
             <h2>Recent page activity</h2>
-            <p>Up to 500 of the latest page opens and clicks are shown, newest first. Only visitors who allow optional statistics appear here. Visible time excludes hidden tabs. City/country is approximate and can be unavailable. Dates and times use your device’s timezone.</p>
+            <p>Recent retained page opens and clicks are shown, newest first. The dashboard response limit does not limit storage. Browser privacy signals and previous refusals are respected. Visible time excludes hidden tabs. City/country is approximate and can be unavailable. Dates and times use your device’s timezone.</p>
             <div class="table-wrap"><table class="activity-table"><thead><tr><th>Date / time</th><th>Page / version</th><th>Action / link</th><th>City / country</th><th>Visible time</th></tr></thead><tbody id="activity-body"></tbody></table></div>
           </section>
           <section class="developer-panel link-metrics-panel">
@@ -96,10 +96,11 @@
             <div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th><th>Average visible time</th><th>Average time open</th></tr></thead><tbody id="page-time-body"></tbody></table></div>
           </section>
           <section class="developer-panel link-metrics-panel">
-            <h2>Detailed clicks by destination</h2><p>Actual link presses from consenting pages. Store redirect totals below count arrivals at the redirect, so delivery failures can cause these totals to differ.</p>
+            <h2>Detailed clicks by destination</h2><p>Link presses from retained detailed records. Store redirect totals below count arrivals at the redirect, so delivery failures can cause these totals to differ.</p>
             <div class="table-wrap"><table><thead><tr><th>Link destination</th><th>Clicks</th></tr></thead><tbody id="activity-links-body"></tbody></table></div>
           </section>
-          <section class="developer-panel"><h2>Website views by page</h2><p>Counts measure page views and store link clicks, not extension installs.</p><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="pageviews-body"></tbody></table></div></section>
+          <section class="developer-panel"><h2>Website views by page</h2><p>Only retained detailed page views can be attributed to a path; older date-only views appear in the archive below. Counts are not unique visitors.</p><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="pageviews-body"></tbody></table></div></section>
+          <section class="developer-panel"><h2>Archived website views by day (UTC)</h2><p>Only dates survive detail rotation. The oldest archived visits are deleted when the 3 MB archive fills.</p><div class="table-wrap"><table><thead><tr><th>UTC date</th><th>Page opens</th></tr></thead><tbody id="archive-body"></tbody></table></div></section>
           <section class="developer-panel">
             <div class="panel-heading">
               <h2>Recent Clicks</h2>
