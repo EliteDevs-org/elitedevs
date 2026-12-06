@@ -76,7 +76,7 @@
       const action=event.event_type==='page_view'?'Page opened':`${event.event_type==='link_click'?'Link':'Button'}: ${event.target||event.control||'Unknown'}`;
       textRow(recent,[formatTime(event.occurred_at),`${event.page}${event.version?' · v'+event.version:''}`,action,location,duration(event.visible_ms)]);
     }
-    if(!recent.children.length)textRow(recent,['No optional activity recorded yet.','','','','']);
+    if(!recent.children.length)textRow(recent,['No detailed activity recorded yet.','','','','']);
     for(const [page,value] of Object.entries(activity.by_page||{}).sort((a,b)=>b[1].views-a[1].views))textRow(times,[page,value.views,duration(value.views?value.visible_ms/value.views:0),duration(value.views?value.elapsed_ms/value.views:0)]);
     if(!times.children.length)textRow(times,['No page timings recorded yet.','','','']);
     for(const [target,count] of Object.entries(activity.by_link||{}).sort((a,b)=>b[1]-a[1]))textRow(links,[target,count]);
@@ -85,6 +85,16 @@
 
   function renderMetrics(metrics) {
     renderActivity(metrics.activity);
+    const archive = document.getElementById('archive-body');
+    if (archive) {
+      archive.replaceChildren();
+      const days = metrics.archived_website_views_by_day;
+      if (!days) textRow(archive, ['Receiver update required.', '']);
+      else {
+        for (const [day, count] of Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0]))) textRow(archive, [day, count]);
+        if (!archive.children.length) textRow(archive, ['No archived visits yet.', '']);
+      }
+    }
     const byExtension = metrics.by_extension || {};
     document.getElementById("metric-total-clicks").textContent = metrics.total_clicks ?? 0;
     document.getElementById("metric-focus-clicks").textContent = byExtension["focus-blocker"] ?? 0;
