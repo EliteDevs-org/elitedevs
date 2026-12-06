@@ -134,14 +134,18 @@ credentials. The existing Vercel configuration remains available for rollback.
   website's `/api/website-visit` endpoint, and the password-protected dashboard.
 
 
-### Optional detailed page statistics
+### Website page statistics
 
-The public homepage, About, Contact and all project pages load the bundled collector. A first visit offers Allow statistics / No thanks. Only the choice is remembered in local storage; a random page-view ID lasts in memory for that open page. The developer dashboard is never collected. See `/analytics-privacy` for the disclosure.
+The public homepage, About, Contact and all project pages load the bundled collector. Collection starts by default without a prompt or preferences button; previously saved refusals and DNT/GPC are respected. No new preference is saved; a random page-view ID lasts in memory for that open page. The developer dashboard is never collected. See `/analytics-privacy` for the disclosure.
 
-After consent, `/api/activity-event` records page views, clicked link/control, server date/time, approximate city/country supplied by hosting headers, cumulative visible milliseconds and elapsed open time. Queries/fragments, form contents, credentials and persistent visitor IDs are excluded. Background tabs do not increase visible time. A 30-second heartbeat and hide/close events provide best-effort timing; the receiver takes the maximum per view instead of adding duplicate reports. Consent revocation and DNT/GPC stop collection.
+`/api/activity-event` records page views, clicked link/control, server date/time, approximate city/country supplied by hosting headers, cumulative visible milliseconds and elapsed open time. Queries/fragments, form contents, credentials and persistent visitor IDs are excluded. Background tabs do not increase visible time. A 30-second heartbeat and hide/close events provide best-effort timing; the receiver takes the maximum per view instead of adding duplicate reports. DNT/GPC and previously saved refusals prevent collection. Extension update pages retain their own consent flow.
 
-The dashboard adds recent activity, exact link destinations/counts, approximate locations and average visible/open time per page. These opt-in activity counts and the existing public store-redirect arrival counts measure different steps and may differ when a request is blocked or interrupted. Unsupported receiver fields remain Unavailable.
+The dashboard adds recent activity, exact link destinations/counts, approximate locations and average visible/open time per page. These activity counts and the existing public store-redirect arrival counts measure different steps and may differ when a request is blocked or interrupted. Unsupported receiver fields remain Unavailable. The receiver limits full analytics payloads to 5 MB, archives only UTC website-visit dates up to 3 MB, and deletes the oldest archived dates on overflow. The dashboard shows archived counts by day separately; path, timing, location and click summaries describe only retained detail.
 
-`RECEIVER_ACTIVITY_URL` is optional and defaults to the sibling `/api/activity-event` route of `RECEIVER_EXTENSION_CLICK_URL`. No paid analytics product or additional receiver dependency is used. Deploy the companion receiver first, then verify the website and real packaged extension flows before store submission. Update store privacy disclosures for optional website activity and approximate location collection.
+`RECEIVER_ACTIVITY_URL` is optional and defaults to the sibling `/api/activity-event` route of `RECEIVER_EXTENSION_CLICK_URL`. No paid analytics product or additional receiver dependency is used. Deploy the companion receiver first, then verify the website and real packaged extension flows before store submission. Review applicable consent requirements and privacy disclosures before deploying default website analytics; extension update-page consent is unchanged.
 
 
+
+### Download full analytics data
+
+After unlocking `/developer`, use **Download full data** to download a ZIP containing all retained analytics records, including timing events and date-only history. The recent display limit remains 500 by default. The download uses the existing password-protected `/api/developer-metrics` route and requires the updated receiver. Contact submissions and legacy raw IP/user-agent fields are excluded; keep exported files private. The Cloudflare/Pi broker uses the existing route with no additional configuration. Hosts with smaller binary response limits may not support large exports.
