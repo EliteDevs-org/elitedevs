@@ -45,6 +45,7 @@ async function request(handler, body, headers = {}, method = "POST") {
     setHeader(name, value) { this.headers[name] = value; },
     status(code) { this.statusCode = code; return this; },
     json(value) { this.body = value; return this; },
+    end(value) { this.body = value; return this; },
   };
   await handler({ method, headers, body }, res);
   assert.equal(res.headers["cache-control"], "no-store");
@@ -289,4 +290,35 @@ test("receiver timeouts stay finite and bounded even with invalid environment va
       if (["not-a-number", "-1", "Infinity"].includes(value)) assert.equal(timeout, fallback);
     }
   }
+});
+
+
+test("full analytics download requires the dashboard password and forwards the ZIP unmodified", async () => {
+  process.env.DEVELOPER_PASSWORD = "test-dashboard-secret";
+  process.env.RECEIVER_DEVELOPER_METRICS_URL = "https://receiver.invalid/metrics";
+  process.env.RECEIVER_TOKEN = "test-shared-token";
+  const handler = load("developer-metrics");
+  const zip = Buffer.from([80,75,3,4,0,255,42]);
+  stubFetch(() => new Response(zip, { headers: {"content-type": "application/zip"} }));
+  assert.equal((await request(handler, { password: "wrong", export: true })).statusCode, 401);
+  assert.equal((await request(handler, { password: "test-dashboard-secret", export: "true" })).statusCode, 400);
+  assert.equal(calls.length, 0);
+  const res = await request(handler, { password: "test-dashboard-secret", export: true });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers["content-type"], "application/zip");
+  assert.match(res.headers["content-disposition"], /^attachment; filename="elitedevs-analytics-.*\.zip"$/);
+  assert.deepEqual(res.body, zip);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(JSON.parse(calls[0][1].body), {password: "test-dashboard-secret", export: true});
+  assert.equal(calls[0][1].headers["x-receiver-token"], "test-shared-token");
+});
+
+test("export reports old or failing receivers instead of downloading JSON as ZIP", async () => {
+  process.env.DEVELOPER_PASSWORD = "test-dashboard-secret";
+  process.env.RECEIVER_DEVELOPER_METRICS_URL = "https://receiver.invalid/metrics";
+  const handler = load("developer-metrics");
+  stubFetch(() => new Response(JSON.stringify({metrics: {}}), {headers: {"content-type": "application/json"}}));
+  const result = await request(handler, {password: "test-dashboard-secret", export: true});
+  assert.equal(result.statusCode, 502);
+  assert.equal(result.body.error, "export_unavailable");
 });
