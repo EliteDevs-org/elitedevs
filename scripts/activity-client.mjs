@@ -1,4 +1,4 @@
-// Shared, bundled collector. A caller must obtain consent before starting it.
+// Shared, bundled collector. Callers must respect applicable privacy requirements and opt-outs.
 export function createActivityTracker({send, page, source, product = '', version = '', doc = document, win = window, clock = () => performance.now(), uuid = () => crypto.randomUUID()}) {
   const viewId = uuid();
   let running = false, started = 0, visibleSince = null, visible = 0, timer;
