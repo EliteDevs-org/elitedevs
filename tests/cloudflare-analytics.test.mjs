@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../deploy/worker.mjs';
@@ -16,5 +18,19 @@ test('all six fixed store routes still serve the existing redirect page',async()
     let path;
     const response=await worker.fetch(new Request(`https://www.elitedevs.org/${product}/${store}`),{ASSETS:{async fetch(request){path=new URL(request.url).pathname;return new Response('store redirect');}}});
     assert.equal(path,'/extension-chromewebstore');assert.equal(await response.text(),'store redirect');
+  }
+});
+
+test('all six store routes work with the assets binding declared by the deployment config',async()=>{
+  const source=(await readFile(new URL('../cloudflare.config.ts',import.meta.url),'utf8')).replace(/^import[^\n]*\n/gm,'').replace('export default','globalThis.config =');
+  const context={defineConfig:value=>value,bindings:{assets:()=>({type:'assets'})}};
+  vm.runInNewContext(source,context);
+  const page=await readFile(new URL('../extension-chromewebstore.html',import.meta.url),'utf8');
+  for(const product of ['tab-sorter-pro','focus-blocker','human-doc-typer'])for(const store of ['chromewebstore','edgeaddons']){
+    const env={};
+    for(const [name,binding] of Object.entries(context.config.worker.env||{}))if(binding.type==='assets')env[name]={fetch:async request=>{assert.equal(new URL(request.url).pathname,'/extension-chromewebstore');return new Response(page,{headers:{'content-type':'text/html'}});}};
+    const response=await worker.fetch(new Request(`https://www.elitedevs.org/${product}/${store}`),env);
+    assert.equal(response.status,200);
+    assert.match(await response.text(),/extension-redirect.js/);
   }
 });

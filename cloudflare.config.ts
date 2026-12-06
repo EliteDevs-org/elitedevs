@@ -1,10 +1,13 @@
-import { defineConfig } from 'cf/config';
+import { bindings, defineConfig } from 'cf/config';
 
 export default defineConfig({
   worker: {
     name: 'elitedevs-site',
     entrypoint: './deploy/worker.mjs',
     compatibilityDate: '2026-12-05',
+    env: {
+      ASSETS: bindings.assets(),
+    },
     assets: {
       htmlHandling: 'auto-trailing-slash',
       runWorkerFirst: [
