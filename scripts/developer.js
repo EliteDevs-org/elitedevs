@@ -8,6 +8,9 @@
   const dashboardStatus = document.getElementById("developer-dashboard-status");
   const refreshButton = document.getElementById("developer-refresh");
   const lockButton = document.getElementById("developer-lock-button");
+  const downloadButton = document.getElementById("developer-download");
+  const downloadStatus = document.getElementById("developer-download-status");
+  let downloadController;
   const recentClicksBody = document.getElementById("recent-clicks-body");
 
   function getPassword() {
@@ -196,7 +199,45 @@
     }
   });
 
+  downloadButton?.addEventListener("click", async () => {
+    const password = getPassword();
+    if (!password || downloadController) return;
+    const controller = new AbortController();
+    downloadController = controller;
+    downloadButton.disabled = true;
+    setStatus(downloadStatus, "Preparing full analytics download...");
+    try {
+      const response = await fetch("/api/developer-metrics", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ password, export: true }),
+        signal: controller.signal,
+        cache: "no-store",
+      });
+      if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== "application/zip") {
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload.message || "Full analytics export unavailable. Check the receiver update.");
+      }
+      const data = await response.blob();
+      if (controller.signal.aborted || getPassword() !== password) return;
+      const url = URL.createObjectURL(data);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `elitedevs-analytics-${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(link);
+      try { link.click(); } finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+      setStatus(downloadStatus, "Analytics download started.");
+    } catch (error) {
+      if (!controller.signal.aborted) setStatus(downloadStatus, error.message || "Unable to download analytics.");
+    } finally {
+      downloadController = undefined;
+      downloadButton.disabled = false;
+    }
+  });
+
   lockButton.addEventListener("click", () => {
+    downloadController?.abort();
+    setStatus(downloadStatus, "");
     sessionStorage.removeItem(sessionKey);
     dashboard.hidden = true;
     lock.hidden = false;
