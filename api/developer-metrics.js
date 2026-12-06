@@ -65,6 +65,10 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  if (body.export !== undefined && typeof body.export !== 'boolean') {
+    return res.status(400).json({ error: 'invalid_export' });
+  }
+  const exportRequested = body.export === true;
   const configuredPassword = process.env.DEVELOPER_PASSWORD;
   if (!configuredPassword) {
     return res.status(503).json({
@@ -104,11 +108,10 @@ module.exports = async function handler(req, res) {
     const response = await fetch(receiverUrl, {
       method: "POST",
       headers,
-      body: JSON.stringify({ password: submittedPassword }),
+      body: JSON.stringify(exportRequested ? { password: submittedPassword, export: true } : { password: submittedPassword }),
       signal: AbortSignal.timeout(METRICS_TIMEOUT_MS),
     });
 
-    const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       return res.status(502).json({
         error: "upstream_error",
@@ -116,6 +119,22 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    if (exportRequested) {
+      if (response.headers.get("content-type")?.split(";")[0] !== "application/zip") {
+        return res.status(502).json({ error: "export_unavailable", message: "The receiver does not support full analytics export." });
+      }
+      const zip = Buffer.from(await response.arrayBuffer());
+      // The receiver stores 8 MB total; allow modest ZIP/JSONL overhead.
+      if (zip.length > 10_000_000) {
+        return res.status(502).json({ error: "export_too_large", message: "Analytics export exceeds the supported size." });
+      }
+      const date = new Date().toISOString().slice(0, 10);
+      res.setHeader("content-type", "application/zip");
+      res.setHeader("content-disposition", `attachment; filename="elitedevs-analytics-${date}.zip"`);
+      res.setHeader("x-content-type-options", "nosniff");
+      return res.status(200).end(zip);
+    }
+    const payload = await response.json().catch(() => ({}));
     return res.status(200).json(payload);
   } catch {
     return res.status(502).json({
