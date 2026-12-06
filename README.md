@@ -145,3 +145,7 @@ The dashboard adds recent activity, exact link destinations/counts, approximate 
 `RECEIVER_ACTIVITY_URL` is optional and defaults to the sibling `/api/activity-event` route of `RECEIVER_EXTENSION_CLICK_URL`. No paid analytics product or additional receiver dependency is used. Deploy the companion receiver first, then verify the website and real packaged extension flows before store submission. Review applicable consent requirements and privacy disclosures before deploying default website analytics; extension update-page consent is unchanged.
 
 
+
+### Download full analytics data
+
+After unlocking `/developer`, use **Download full data** to download a ZIP containing all retained analytics records, including timing events and date-only history. The recent display limit remains 500 by default. The download uses the existing password-protected `/api/developer-metrics` route and requires the updated receiver. Contact submissions and legacy raw IP/user-agent fields are excluded; keep exported files private. The Cloudflare/Pi broker uses the existing route with no additional configuration. Hosts with smaller binary response limits may not support large exports.
