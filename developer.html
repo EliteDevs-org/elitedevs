@@ -53,9 +53,13 @@
             <p class="eyebrow">EliteDevs Internal</p>
             <h1>Developer Dashboard</h1>
           </div>
-          <button id="developer-lock-button" class="button ghost" type="button">Lock</button>
+          <div class="developer-actions">
+            <button id="developer-download" class="button ghost" type="button">Download full data</button>
+            <button id="developer-lock-button" class="button ghost" type="button">Lock</button>
+          </div>
         </div>
 
+        <p id="developer-download-status" role="status" aria-live="polite"></p>
         <div class="metric-grid">
           <article class="metric-card"><p>Retained detailed page views</p><strong id="metric-activity-views">-</strong></article>
           <article class="metric-card"><p>Detailed link clicks</p><strong id="metric-activity-clicks">-</strong></article>
