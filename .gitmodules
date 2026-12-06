@@ -1,0 +1,15 @@
+[submodule "repos/DH4410__MetroZone"]
+	path = repos/DH4410__MetroZone
+	url = https://github.com/DH4410/MetroZone.git
+[submodule "repos/DH4410__Swapspot"]
+	path = repos/DH4410__Swapspot
+	url = https://github.com/DH4410/Swapspot.git
+[submodule "repos/Zoande__CityBuilder"]
+	path = repos/Zoande__CityBuilder
+	url = https://github.com/Zoande/CityBuilder.git
+[submodule "repos/Zoande__paperpoly"]
+	path = repos/Zoande__paperpoly
+	url = https://github.com/Zoande/paperpoly.git
+[submodule "resources/citybuilder"]
+	path = resources/citybuilder
+	url = https://github.com/Zoande/CityBuilder.git

@@ -3,6 +3,7 @@ const apiPaths = new Set([
   '/api/developer-metrics',
   '/api/extension-click',
   '/api/website-visit',
+  '/api/activity-event',
 ]);
 const storePaths = /^\/(focus-blocker|tab-sorter-pro|human-doc-typer)\/(chromewebstore|edgeaddons)\/?$/;
 
@@ -22,6 +23,11 @@ export default {
       const value = request.headers.get(name);
       if (value) headers.set(name, value);
     }
+    if (url.pathname === '/api/activity-event') {
+      // Use host-provided approximate location, never client-supplied values.
+      headers.set('x-elitedevs-country', String(request.cf?.country || '').slice(0, 80));
+      headers.set('x-elitedevs-city', encodeURIComponent(String(request.cf?.city || '').slice(0, 120)));
+    }
     const init = { method: request.method, headers, redirect: 'manual' };
     if (request.body) {
       init.body = request.body;
@@ -40,3 +46,4 @@ export default {
     }
   },
 };
+
